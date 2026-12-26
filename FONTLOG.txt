@@ -1,0 +1,86 @@
+Zas Quran — FONTLOG
+===================
+
+Family:      Zas Quran
+Style:       Regular
+Version:     1.000 (2026-12-24)
+Licence:     SIL Open Font License 1.1 (see LICENSE.txt)
+Copyright:   (c) 2026 Zulfiqar Ahmed Shah (https://github.com/ZulfiqarShah9)
+             (derivative: Zas Quran)
+             (c) 2020-2025 Amine Anane and Tarteel Inc. (original: DigitalKhatt IndoPak,
+             https://github.com/DigitalKhatt/indopakfont)
+
+Description
+-----------
+An IndoPak Nastaliq Quran typeface for the 13-line mushaf layout. Derived from
+DigitalKhatt IndoPak (OFL 1.1, no Reserved Font Name), converted to a static
+TrueType font (upem 1000) and refined for parity with the IndoPak style used
+by quran.com and the QudratUllah 13-line mushaf.
+
+1.000 — 2026-12-24
+------------------
+- Static TTF/WOFF2 from DigitalKhatt IndoPak CFF2 (3,811 glyphs, 258 code points).
+- Outlines thinned to match the reference ink density (contours unioned
+  before stroking, then stretched back to the original ink width so joined
+  letters do not open hairline seams); digits 0660–0669 and
+  06F0–06F9 refitted to the reference ink boxes/advances.
+- Waqf signs 0614, 0615, 06D6, 06D8, 06D9, 06DA, 06DB, 06E2, 06E8, 06ED placed
+  with dedicated GPOS rules: stacking (downward for 06DB+06DA+06D6, composed
+  signs under 06D6/06D9/06E01B), word-end space widening (0.295 -> 0.563 em)
+  plus +0.171 em shift so a sign sits centred in the gap and clears the word,
+  collapse of the extra space before an isolated sign, 06D8 shifted only before
+  a following word gap, sajdah sign (06E9) drawn as the word السجدة, 06EB as a
+  small qaf, 06DF blank, 06DE rosette.
+- Waqf-lazim label U+F651 (above ۘ) and U+F652 (end of verse) drawn at the
+  reference size: the «وقف لازم» text under the reference roof bracket.
+- Final/isolated yeh redrawn as the dotless IndoPak "bari ye" bowl with the
+  characteristic top-right beak/notch and inner step (Zas U+06CC/U+0649,
+  box 27,-180,604,434, advance 644), with a smooth tapered right arm (no
+  rectangular exit tab), for 064A/0649/06CC and yeh.final.bare; isolated 064A
+  keeps the two dots below the bowl; medial/initial yeh dots split into two
+  separate Zas-sized dots and anchored under the yeh tooth.
+- Medial haa/jeem/khaa forms (glyph00126/206, glyph00197/198, glyph00201/202)
+  redrawn as one original closed calligraphic contour: a smoothly rising lower
+  band meeting a solid right exit (no square wall and no thin diagonal spur),
+  a broad upper arch, a downward left beak, and a closed almond counter.  This
+  replaces both DigitalKhatt's pointed zigzag ribbon and an earlier two-stroke union whose
+  open left fork produced a sharp '<' at the lam+ح/ج/خ join.  The medial jeem's
+  below-dot anchor (glyph00103) is re-seated to (218, 7) on these bowls so the
+  dot sits snugly under the arch as in the reference (يَجْحَدُونَ, تَجِدُ).
+  Advances and GPOS cursive anchors unchanged, so all joins hold.
+- Allah ligatures with shadda + vowel; U+0640 tatweel removed so words join
+  without a break.
+- Diacritic marks (fatha, damma, kasra, fathatan, dammatan, kasratan, shadda,
+  sukun, dagger alef, small high seen, hamza marks) fitted individually to the
+  reference ink box relative to their GPOS mark anchor, so their size and
+  vertical placement match the reference and no longer crowd the letters.
+- Dot glyphs (glyph00102 noon, glyph00103 ba/jeem, glyph00105 taa,
+  glyph00107 thaa) scaled to ~0.70 x / 0.77 y around their GPOS mark anchors
+  (from 158x145 to ~110x112), matching the reference ~107x112 rounded tilted
+  square.  All dot placements (ba, ta, tha, noon, jeem, yeh) across the Quran
+  now match the reference dot size while keeping every attachment point.
+- Noon dot (glyph00102) GPOS base anchors re-seated per form on all 18
+  contextual noon bodies at (0.48, 0.66) of each bowl's ink box, so the dot
+  sits inside the bowl hollow as in the reference (الرَّحْمٰنِ, مِّنْ, اِنَّ,
+  بُنِيَ, جَنَّةً) instead of floating on the upper rim.  This replaces the
+  earlier uniform -100 shift.
+- Traditional waqf marks U+0614, U+0615, U+06D6, U+06D9, U+06DB and U+E021
+  redrawn with original quadratic calligraphic outlines fitted to the
+  reference ink boxes (06D9 sweeping crescent + arm instead of a Y-fork,
+  U+06DB three tight rounded-square dots from our own dot contour, U+E021
+  two-lobed teardrop instead of a round oval), so two- and three-sign vertical
+  stacks (2:2, 2:96) read cleanly between word gaps without overlap.
+- U+E01A / U+E01B / U+E01C composed as two-part signs: a compact left hook
+  plus a small right-hand قلى / صلى / ق ligature fitted to each part's own
+  reference box, instead of stretching the whole word across the combined box
+  (which made them ~3x too large and dropped the left hook).
+- Text mapping for the quran.com `text_indopak` encoding (258 code points,
+  0 missing on all 6,236 verses).
+
+Build
+-----
+    cd open-font
+    python3 tools/build_open_font.py --check
+
+Requires fontTools, skia-pathops, uharfbuzz. Source: source/DigitalKhatt-IndoPak-OFL.ttf
+and source/indopak_qurancom.json (quran.com API v4 word-level text_indopak).
